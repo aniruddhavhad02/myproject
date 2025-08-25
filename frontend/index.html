@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherish Cloud - Your Secure Memory Vault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <i class="fas fa-cloud fa-3x text-primary"></i>
+                <h2>Cherish Cloud</h2>
+                <div class="loading-spinner"></div>
+                <p>Loading your memories...</p>
+            </div>
+        </div>
+
+        <!-- Authentication Modal -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content auth-modal">
+                <div class="auth-header">
+                    <i class="fas fa-cloud fa-2x text-primary"></i>
+                    <h1>Cherish Cloud</h1>
+                    <p>Your secure memory vault with AI-powered features</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button id="login-tab" class="auth-tab active">Sign In</button>
+                    <button id="register-tab" class="auth-tab">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">Username or Email</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-fullname">Full Name (Optional)</label>
+                        <input type="text" id="register-fullname">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                        <div class="password-requirements">
+                            <small>Password must be at least 8 characters with uppercase, lowercase, digit, and special character</small>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-app" class="hidden">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <i class="fas fa-cloud"></i>
+                    <h1>Cherish Cloud</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="user-name">Welcome!</span>
+                        <button id="logout-btn" class="btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <button id="nav-memories" class="nav-item active">
+                    <i class="fas fa-heart"></i> Memories
+                </button>
+                <button id="nav-analytics" class="nav-item">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </button>
+                <button id="nav-search" class="nav-item">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Memories View -->
+                <div id="memories-view" class="view active">
+                    <div class="view-header">
+                        <h2>My Memories</h2>
+                        <div class="view-actions">
+                            <button id="add-text-memory" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Memory
+                            </button>
+                            <button id="add-voice-memory" class="btn-secondary">
+                                <i class="fas fa-microphone"></i> Voice Memory
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="memories-grid" id="memories-grid">
+                        <div class="empty-state">
+                            <i class="fas fa-heart fa-3x"></i>
+                            <h3>No memories yet</h3>
+                            <p>Start creating your first memory to begin your journey</p>
+                            <button class="btn-primary">Create First Memory</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div id="analytics-view" class="view">
+                    <div class="view-header">
+                        <h2>Memory Analytics</h2>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-memories">0</h3>
+                                <p>Total Memories</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="positive-memories">0</h3>
+                                <p>Positive Memories</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="recent-memories">0</h3>
+                                <p>This Week</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="voice-memories">0</h3>
+                                <p>Voice Memories</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emotion-chart">
+                        <h3>Emotional Journey</h3>
+                        <div id="emotion-chart-container" class="chart-container">
+                            <p>No data available yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search View -->
+                <div id="search-view" class="view">
+                    <div class="view-header">
+                        <h2>Search Memories</h2>
+                    </div>
+                    
+                    <div class="search-form">
+                        <div class="search-input-group">
+                            <input type="text" id="search-query" placeholder="Search your memories...">
+                            <button id="search-btn" class="btn-primary" class="modal-close">
+                                <i class="fas fa-search"></i>&times;
+                            </button>
+                        </div>
+                        
+                        <div class="search-filters">
+                            <select id="emotion-filter">
+                                <option value="">All Emotions</option>
+                                <option value="joy">Joy</option>
+                                <option value="sadness">Sadness</option>
+                                <option value="anger">Anger</option>
+                                <option value="fear">Fear</option>
+                                <option value="surprise">Surprise</option>
+                                <option value="disgust">Disgust</option>
+                                <option value="trust">Trust</option>
+                                <option value="anticipation">Anticipation</option>
+                            </select>
+                            
+                            <select id="content-type-filter">
+                                <option value="">All Types</option>
+                                <option value="text">Text</option>
+                                <option value="voice">Voice</option>
+                            </select>
+                            
+                            <input type="date" id="date-from-filter">
+                            <input type="date" id="date-to-filter">
+                        </div>
+                    </div>
+                    
+                    <div id="search-results" class="search-results">
+                        <p class="search-placeholder">Enter search terms to find your memories</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Memory Modal -->
+        <div id="memory-modal" class="modal">
+            <div class="modal-content memory-modal">
+                <div class="modal-header">
+                    <h3 id="memory-modal-title">Add Memory</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="memory-form">
+                        <div class="form-group">
+                            <label for="memory-title">Title</label>
+                            <input type="text" id="memory-title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="memory-content">Content</label>
+                            <textarea id="memory-content" rows="6" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="memory-date">Date</label>
+                                <input type="datetime-local" id="memory-date">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="memory-location">Location</label>
+                                <input type="text" id="memory-location">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="memory-tags">Tags (comma separated)</label>
+                            <input type="text" id="memory-tags" placeholder="family, vacation, happy">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary modal-cancel">Cancel</button>
+                            <button type="submit" class="btn-primary">Save Memory</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Recording Modal -->
+        <div id="voice-modal" class="modal">
+            <div class="modal-content voice-modal">
+                <div class="modal-header">
+                    <h3>Record Voice Memory</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="voice-recorder">
+                        <div class="recorder-visual">
+                            <i id="voice-icon" class="fas fa-microphone fa-4x"></i>
+                            <div id="recording-status" class="recording-status">Click to start recording</div>
+                        </div>
+                        
+                        <div class="recorder-controls">
+                            <button id="record-btn" class="btn-primary record-btn">
+                                <i class="fas fa-microphone"></i> Start Recording
+                            </button>
+                            <button id="stop-record-btn" class="btn-danger stop-btn hidden">
+                                <i class="fas fa-stop"></i> Stop Recording
+                            </button>
+                        </div>
+                        
+                        <div id="voice-preview" class="voice-preview hidden">
+                            <audio id="recorded-audio" controls></audio>
+                            <div class="voice-actions">
+                                <button id="re-record-btn" class="btn-secondary">
+                                    <i class="fas fa-redo"></i> Re-record
+                                </button>
+                                <button id="save-voice-btn" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save & Transcribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Section -->
+        <div id="tools">
+            <h2>Upload Voice File</h2>
+            <input type="file" id="voice-upload" accept="audio/*">
+            <button onclick="uploadVoice()">Upload Voice</button>
+            <div id="voice-upload-result"></div>
+
+            <h2>Image to Text</h2>
+            <input type="file" id="image-upload" accept="image/*">
+            <button onclick="imageToText()">Convert Image</button>
+            <div id="image-text-result"></div>
+
+            <h2>Voice to Text</h2>
+            <input type="file" id="voice-to-text-upload" accept="audio/*">
+            <button onclick="voiceToText()">Convert Voice</button>
+            <div id="voice-to-text-result"></div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+<script src="script.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
